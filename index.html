@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dzn Gio — Diseño y música</title>
+<style>
+@font-face{font-family:'Ultra';src:url('public/fonts/OTNeueMontreal-SemiBoldUltraSqueezed.otf')}
+@font-face{font-family:'Squeezed';src:url('public/fonts/OTNeueMontreal-SemiBoldSqueezed.otf')}
+@font-face{font-family:'Semi';src:url('public/fonts/OTNeueMontreal-SemiBoldSemiSqueezed.otf')}
+@font-face{font-family:'NM';src:url('public/fonts/NeueMontreal-Regular.otf');font-weight:400}
+@font-face{font-family:'NM';src:url('public/fonts/NeueMontreal-Medium.otf');font-weight:500}
+:root{--black:#000;--white:#f4f4f0;--yellow:#fedb04}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:#000;transform-origin:center;user-select:none}
+
+/* === TEMAS === */
+.black{--bg:var(--black);--fg:var(--white);--hi:var(--yellow)}
+.white{--bg:var(--white);--fg:var(--black);--hi:var(--black)}
+.yellow{--bg:var(--yellow);--fg:var(--black);--hi:var(--black)}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'NM',Arial,sans-serif}
+.slide.on{visibility:visible}
+
+/* === GRILLA: líneas secas de 1px === */
+.h,.v{position:absolute;background:var(--fg)}
+.h{height:1px;transform-origin:left}
+.v{width:1px;transform-origin:top}
+
+/* === TIPOGRAFÍA === */
+.abs{position:absolute}
+.mask{display:block;overflow:hidden;padding:.16em .12em .1em;margin:-.16em -.12em -.1em}
+.mask>span{display:block}
+.giant{position:absolute;color:var(--hi)}
+.giant .gl{position:absolute;left:0;width:100%}
+.giant svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor}
+.head{position:absolute;font:400 78px/.9 'Squeezed','Arial Narrow',sans-serif;text-transform:uppercase;white-space:nowrap;letter-spacing:-.05em;word-spacing:.06em}
+.label{position:absolute;font:400 63px/1 'Semi','Arial Narrow',sans-serif;text-transform:uppercase;white-space:nowrap;color:var(--hi);letter-spacing:-.06em;word-spacing:.05em}
+.sub{position:absolute;font:500 34px/1.1 'NM',Arial,sans-serif;letter-spacing:-.06em;word-spacing:.04em}
+.micro{position:absolute;font:400 19px/1.25 'NM',Arial,sans-serif;width:330px;letter-spacing:-.035em}
+.tag{position:absolute;font:500 17px/1.25 'NM',Arial,sans-serif;text-transform:uppercase;white-space:nowrap;letter-spacing:-.025em}
+.side{position:absolute;transform-origin:0 0;rotate:-90deg}
+
+/* === IMÁGENES === */
+.media{position:absolute;overflow:hidden;background:#2a2a28;color:#f4f4f0}
+.white .media{background:#c9c9c3;color:#000}
+.media .in{position:absolute;inset:0}
+.media .ph{position:absolute;left:16px;bottom:14px;font:500 17px/1.25 'NM',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.025em}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.full .media img,.full .media video{object-fit:contain;background:#000}
+.bw img,.bw video{filter:grayscale(1) contrast(1.25)}
+.strip{position:absolute;display:flex;width:max-content}
+.strip .set{display:flex}
+.strip .media{position:relative;flex:none;border-right:1px solid var(--bg)}
+.col{position:absolute;top:0;width:480px}
+.col .media{position:relative;width:480px;height:360px;border:1px solid #000}
+
+/* === ÍNDICE === */
+#list{position:absolute;left:36px;top:128px;list-style:none}
+#list li{height:116px;display:flex;align-items:center;gap:40px;width:1160px;font:400 124px/.9 'Squeezed','Arial Narrow',sans-serif;text-transform:uppercase;white-space:nowrap;cursor:pointer;letter-spacing:-.05em;word-spacing:.06em}
+#list .mask>span{display:flex;gap:40px}
+#list i{font-style:normal;width:110px}
+#preview{position:absolute;left:1240px;top:96px;width:680px;height:984px}
+#preview .media{inset:0;clip-path:inset(100% 0 0 0)}
+
+/* Titular con bloque pleno detrás de cada línea */
+.block{position:absolute;left:36px;z-index:3;font:400 190px/.9 'Squeezed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:-.05em;word-spacing:.06em}
+.block .mask>span{display:inline-block;background:var(--yellow);color:#000;padding:18px 20px 4px}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<!-- 01 PORTADA (según el diseño de Figma) -->
+<section class="slide black">
+  <div class="giant" data-fit="DISEÑO Y MÚSICA" style="left:30px;top:214px;width:1860px;height:744px"></div>
+  <div class="label" style="left:36px;top:982px"><span class="mask"><span>Dzngio/ Córdoba Argentina</span></span></div>
+  <div class="label" style="right:34px;top:982px"><span class="mask"><span>Centro Cultural España Córdoba</span></span></div>
+</section>
+
+<!-- 02 QUIÉN SOY -->
+<section class="slide white" data-sec="01 / Introducción">
+  <div class="sub" style="left:36px;top:128px">Yo soy Gio</div>
+  <div class="micro" style="left:984px;top:128px;width:420px">Diseñador gráfico, director de arte y docente universitario de diseño.</div>
+  <div class="micro" style="left:1452px;top:128px;width:420px">Hoy les cuento cómo me fui metiendo en la música, laburo por laburo.</div>
+  <i class="h" style="left:0;top:260px;width:1920px"></i>
+  <div class="giant" data-fit="GIO" style="left:30px;top:294px;width:1860px;height:756px"></div>
+</section>
+
+<!-- 03 ÍNDICE -->
+<section class="slide yellow" data-sec="Índice" id="index">
+  <ol id="list"></ol>
+  <i class="v" style="left:1240px;top:96px;height:984px"></i>
+  <div id="preview"></div>
+</section>
+
+<!-- PROYECTO ysya -->
+<section data-id="ysya" class="slide white" data-sec="02 / 2024">
+  <div class="giant" data-fit="YSY A" style="left:30px;top:130px;width:1240px;height:600px"></div>
+  <i class="v" style="left:1300px;top:96px;height:668px"></i>
+  <div class="tag" style="left:1324px;top:124px">[ El primer proyecto — 2024 ]</div>
+  <div class="sub" style="left:1324px;top:170px">YSY A<br>Radio Club Hits</div>
+  <div class="micro" style="left:1324px;top:280px">Acá empieza todo.</div>
+  <i class="h" style="left:0;top:764px;width:1920px"></i>
+  <div class="media" data-media="ysya-1" style="left:0;top:765px;width:560px;height:315px"></div>
+  <div class="media" data-media="ysya-2" style="left:561px;top:765px;width:613px;height:315px"></div>
+  <div class="media" data-media="ysya-3" style="left:1175px;top:765px;width:745px;height:315px"></div>
+</section>
+<section class="slide black full">
+  <div class="media" data-media="ysya-full" style="inset:0"></div>
+</section>
+
+<!-- PROYECTO nicki -->
+<section data-id="nicki" class="slide black" data-sec="03 / Nicki Nicole">
+  <div class="media" data-media="nicki-1" style="left:0;top:96px;width:960px;height:984px"></div>
+  <i class="v" style="left:960px;top:96px;height:984px"></i>
+  <div class="giant" data-fit="NAIKI" style="left:990px;top:130px;width:900px;height:500px"></div>
+  <div class="tag" style="left:984px;top:668px">[ Proyecto N°02 — 2024 ]</div>
+  <div class="sub" style="left:984px;top:712px">Naiki — Nicki Nicole</div>
+  <i class="h" style="left:960px;top:780px;width:960px"></i>
+  <div class="media" data-media="nicki-2" style="left:961px;top:781px;width:479px;height:299px"></div>
+  <i class="v" style="left:1440px;top:780px;height:300px"></i>
+  <div class="media" data-media="nicki-3" style="left:1441px;top:781px;width:479px;height:299px"></div>
+</section>
+<section class="slide black full">
+  <div class="media" data-media="nicki-full" style="inset:0"></div>
+</section>
+
+<!-- PROYECTO flyers -->
+<section data-id="flyers" class="slide black" data-sec="04 / Flyers">
+  <div class="giant" data-fit="FLYERS PARA RAPEROS" style="left:30px;top:150px;width:1860px;height:400px"></div>
+  <div class="strip" style="top:590px" data-strip="flyer" data-count="8" data-w="392" data-h="490"></div>
+</section>
+<section class="slide black full">
+  <div class="media" data-media="flyers-full" style="inset:0"></div>
+</section>
+
+<!-- PROYECTO lilsupa -->
+<section data-id="lilsupa" class="slide black" data-sec="05 / Video">
+  <div class="media" data-media="lilsupa" style="left:0;top:96px;width:1440px;height:810px"></div>
+  <i class="v" style="left:1440px;top:96px;height:984px"></i>
+  <i class="h" style="left:0;top:906px;width:1440px"></i>
+  <div class="head" style="left:36px;top:946px;font-size:130px"><span class="mask"><span>Lil Supa</span></span></div>
+  <div class="micro" style="left:980px;top:932px">Cuando el diseño se empieza a mover.<br>[ S — activar sonido ]</div>
+  <div class="giant" data-fit="VIDEO" data-rot style="left:1470px;top:126px;width:420px;height:924px"></div>
+</section>
+<section class="slide black full">
+  <div class="media" data-media="lilsupa-full" style="inset:0"></div>
+</section>
+
+<!-- PROYECTO 4tomundo -->
+<section data-id="4tomundo" class="slide white" data-sec="06 / Urbanse">
+  <div class="giant" data-fit="4TO|MUNDO" style="left:30px;top:130px;width:900px;height:920px"></div>
+  <i class="v" style="left:960px;top:96px;height:984px"></i>
+  <div class="media" data-media="4tomundo-1" style="left:961px;top:97px;width:959px;height:491px"></div>
+  <i class="h" style="left:960px;top:588px;width:960px"></i>
+  <div class="media" data-media="4tomundo-2" style="left:961px;top:589px;width:479px;height:491px"></div>
+  <i class="v" style="left:1440px;top:588px;height:492px"></i>
+  <div class="media" data-media="4tomundo-3" style="left:1441px;top:589px;width:479px;height:491px"></div>
+</section>
+<section class="slide black full">
+  <div class="media" data-media="4tomundo-full" style="inset:0"></div>
+</section>
+
+<!-- 12 LO QUE ME LLEVO -->
+<section class="slide yellow">
+  <div class="giant" data-fit="MEJOR HECHO|QUE PERFECTO" style="left:30px;top:50px;width:1860px;height:908px"></div>
+  <div class="label" style="left:36px;top:982px"><span class="mask"><span>No le den tantas vueltas</span></span></div>
+  <div class="label" style="right:34px;top:982px"><span class="mask"><span>Simplemente accionen</span></span></div>
+</section>
+
+<!-- 13 CIERRE -->
+<section class="slide black">
+  <div class="giant" data-fit="GRACIAS" style="left:30px;top:50px;width:1860px;height:908px"></div>
+  <div class="label" style="left:36px;top:982px"><span class="mask"><span>@dzngio</span></span></div>
+  <div class="label" style="right:34px;top:982px"><span class="mask"><span>dzngio.com</span></span></div>
+</section>
+</main>
+
+<script src="public/vendor/gsap.min.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) gsap.globalTimeline.timeScale(20);
+gsap.defaults({ease:'expo.out', duration:1});
+const HIDE = 'inset(100% 0% 0% 0%)', SHOW = 'inset(0% 0% 0% 0%)', NS = 'http://www.w3.org/2000/svg';
+const slides = $$('.slide');
+
+/* === TITULARES ESTIRADOS: la palabra se deforma hasta llenar su caja exacta === */
+const ctx = document.createElement('canvas').getContext('2d');
+function fitGiant(box){
+  const rot = box.hasAttribute('data-rot');
+  const W = parseFloat(box.style.width), H = parseFloat(box.style.height);
+  const lines = box.dataset.fit.split('|'), gap = 28, lh = (H - gap * (lines.length - 1)) / lines.length;
+  ctx.font = "200px Ultra";
+  ctx.letterSpacing = '-9px';
+  const cap = ctx.measureText('H').actualBoundingBoxAscent;
+  lines.forEach((text, i) => {
+    const m = ctx.measureText(text);
+    const x = -m.actualBoundingBoxLeft, w = m.actualBoundingBoxRight + m.actualBoundingBoxLeft;
+    const asc = Math.max(cap, m.actualBoundingBoxAscent); /* incluye tildes */
+    const capH = Math.min(lh, (parseFloat(box.style.top) + i * (lh + gap) + lh - 12) * cap / asc);
+    const gl = document.createElement('div');
+    gl.className = 'gl';
+    gl.style.cssText = `top:${i * (lh + gap)}px;height:${lh}px`;
+    const svg = document.createElementNS(NS, 'svg'), t = document.createElementNS(NS, 'text');
+    svg.setAttribute('viewBox', `${x} ${-asc} ${w} ${asc}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    t.setAttribute('style', "font:200px Ultra;letter-spacing:-9px");
+    t.textContent = text;
+    if (!rot) svg.style.cssText = `height:${capH * asc / cap}px;margin-top:${lh - capH * asc / cap}px`;
+    svg.append(t); gl.append(svg); box.append(gl);
+    if (rot) { /* texto rotado 90° para columnas angostas */
+      gl.style.cssText = `top:${H}px;width:${H}px;height:${W}px;transform-origin:0 0;rotate:-90deg`;
+    }
+  });
+}
+
+/* === IMÁGENES: public/assets/<nombre>.<ext> === */
+const EXT = ['jpg','png','jpeg','webp','gif','mp4','webm','mov'];
+function fill(box, name){
+  box.innerHTML = `<div class="in"><div class="ph">[ public/assets/${name} ]</div></div>`;
+  (function next(i){
+    if (i >= EXT.length) return;
+    const video = ['mp4','webm','mov'].includes(EXT[i]), m = document.createElement(video ? 'video' : 'img');
+    const ok = () => {
+      box.firstChild.replaceChildren(m);
+      if (video) { if (box.closest('.slide.on')) m.play().catch(() => {}); }
+    };
+    if (video) { m.muted = m.loop = m.playsInline = true; m.onloadeddata = ok; } else m.onload = ok;
+    m.onerror = () => next(i + 1);
+    m.src = `public/assets/${name}.${EXT[i]}`;
+  })(0);
+}
+const media = (name, style = '') => `<div class="media" data-media="${name}" style="${style}"></div>`;
+
+/* Tira horizontal en loop */
+$$('[data-strip]').forEach(r => {
+  const {strip, count, w, h} = r.dataset;
+  const set = '<div class="set">' + Array.from({length:+count}, (_, k) => media(`${strip}-${k+1}`, `width:${w}px;height:${h}px`)).join('') + '</div>';
+  r.innerHTML = set + set;
+  if (!reduce) gsap.to(r, {xPercent:-50, duration:+count * 5, ease:'none', repeat:-1});
+});
+$$('[data-media]').forEach(b => fill(b, b.dataset.media));
+
+/* === ENCABEZADO TÉCNICO de cada slide === */
+slides.forEach((s, i) => {
+  if (!s.dataset.sec || s.hasAttribute('data-nohead')) return;
+  s.insertAdjacentHTML('beforeend',
+    `<div class="head" style="left:36px;top:20px"><span class="mask"><span>${s.dataset.sec}</span></span></div>
+     <div class="tag" style="left:984px;top:40px">Dzngio — Diseño y música</div>
+     <div class="tag" style="right:34px;top:40px">/${String(i+1).padStart(2,'0')}</div>
+     <i class="h" style="left:0;top:96px;width:1920px"></i>`);
+});
+
+/* === ÍNDICE === */
+const TRACKS = [['YSY A — Radio Club Hits','ysya'],['Naiki — Nicki Nicole','nicki'],['Flyers para raperos','flyers'],
+  ['Lil Supa','lilsupa'],['4to Mundo','4tomundo']];
+const items = TRACKS.map(([name, slug], i) => {
+  const target = slides.findIndex(s => s.dataset.id === slug);
+  const li = document.createElement('li');
+  li.innerHTML = `<span class="mask"><span><i>${String(target+1).padStart(2,'0')}</i>${name}</span></span>`;
+  $('#list').append(li);
+  const shot = document.createElement('div');
+  shot.className = 'media';
+  $('#preview').append(shot);
+  fill(shot, `cover-${slug}`);
+  li.addEventListener('pointerenter', () => focus(i));
+  li.addEventListener('click', e => { e.stopPropagation(); go(target); });
+  return {li, shot, target};
+});
+let sel = -1, z = 1, cur = -1, busy = false;
+function focus(i){
+  if (i === sel || busy) return;
+  sel = i;
+  items.forEach((o, k) => gsap.to(o.li, {opacity: k === i ? 1 : .2, duration:.45, overwrite:'auto'}));
+  const it = items[i];
+  it.shot.style.zIndex = ++z;
+  gsap.fromTo(it.shot, {clipPath:HIDE}, {clipPath:SHOW, duration:.8, overwrite:true});
+  gsap.fromTo(it.shot.firstChild, {scale:1.1}, {scale:1, duration:1.2, overwrite:true});
+}
+
+/* === ENTRADAS === */
+function enter(s){
+  const tl = gsap.timeline();
+  const on = (sel) => $$(sel, s).filter(e => !e.closest('#preview, #cols, .strip'));
+  const rules = on('.h'), cols = on('.v'), giants = on('.giant svg'), text = on('.mask>span'),
+        small = on('.micro, .sub, .tag'), shots = on('.media');
+  if (rules.length) tl.fromTo(rules, {scaleX:0}, {scaleX:1, stagger:.05}, 0);
+  if (cols.length) tl.fromTo(cols, {scaleY:0}, {scaleY:1, stagger:.05}, .05);
+  if (giants.length) tl.fromTo(giants, {yPercent:130}, {yPercent:0, duration:1.1, stagger:.08}, .05);
+  if (text.length) tl.fromTo(text, {yPercent:110}, {yPercent:0, stagger:.05}, .15);
+  if (small.length) tl.fromTo(small, {clipPath:'inset(-30% -10% 130% -10%)'}, {clipPath:'inset(-30% -10% -30% -10%)', stagger:.04}, .3);
+  if (shots.length) tl.fromTo(shots, {clipPath:HIDE}, {clipPath:SHOW, duration:1.1, stagger:.07}, .1)
+    .fromTo(shots.map(m => m.firstElementChild), {scale:1.15}, {scale:1, duration:1.4, stagger:.07}, .1);
+  if (s.id === 'index') {
+    sel = -1;
+    items.forEach(o => { gsap.set(o.li, {opacity:1}); gsap.set(o.shot, {clipPath:HIDE}); });
+    tl.call(() => { if (sel < 0 && slides[cur] === s) focus(0); }, null, .9);
+  }
+}
+
+/* === TRANSICIÓN: scroll vertical en dos velocidades === */
+function show(n){
+  slides.forEach((s, i) => {
+    s.classList.toggle('on', i === n);
+    $$('video', s).forEach(v => i === n ? v.play().catch(() => {}) : v.pause());
+  });
+  cur = n;
+  history.replaceState(null, '', '#' + (n + 1));
+}
+function go(n){
+  n = Math.max(0, Math.min(slides.length - 1, n));
+  if (busy || n === cur) return;
+  busy = true;
+  const dir = n > cur ? 1 : -1, old = slides[cur], next = slides[n];
+  show(n);
+  old.classList.add('on');
+  gsap.set(old, {zIndex:1});
+  gsap.set(next, {zIndex:2});
+  gsap.timeline({onComplete: () => { old.classList.remove('on'); gsap.set([old, next], {clearProps:'transform,zIndex'}); busy = false; }})
+    .fromTo(next, {yPercent:100 * dir}, {yPercent:0, duration:.95, ease:'expo.inOut'}, 0)
+    .to(old, {yPercent:-35 * dir, duration:.95, ease:'expo.inOut'}, 0);
+  gsap.delayedCall(.45, () => enter(next));
+  gsap.set($$('.giant svg, .mask>span', next).filter(e => !e.closest('#cols, .strip')), {yPercent:130});
+}
+
+addEventListener('keydown', e => {
+  const k = e.key, isIndex = slides[cur].id === 'index';
+  if (isIndex && (k === 'ArrowDown' || k === 'ArrowUp')) {
+    e.preventDefault();
+    focus((Math.max(sel, 0) + (k === 'ArrowDown' ? 1 : -1) + items.length) % items.length);
+  } else if (isIndex && k === 'Enter') go(items[Math.max(sel, 0)].target);
+  else if (['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)) { e.preventDefault(); go(cur + 1); }
+  else if (['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)) { e.preventDefault(); go(cur - 1); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(slides.length - 1);
+  else if (k.toLowerCase() === 't') go(2);
+  else if (k.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else if (k.toLowerCase() === 's') $$('video', slides[cur]).forEach(v => v.muted = !v.muted);
+});
+addEventListener('click', e => { if (slides[cur].id !== 'index') go(cur + (e.clientX < innerWidth * .25 ? -1 : 1)); });
+
+const scale = () => $('#stage').style.transform = `translate(-50%,-50%) scale(${Math.min(innerWidth/1920, innerHeight/1080)})`;
+addEventListener('resize', scale); scale();
+
+Promise.all(['Ultra','Squeezed','Semi','NM'].map(f => document.fonts.load(`200px ${f}`))).catch(() => {}).then(() => {
+  $$('[data-fit]').forEach(fitGiant);
+  show(Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1)));
+  enter(slides[cur]);
+});
+</script>
+</body>
+</html>
